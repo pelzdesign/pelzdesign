@@ -152,7 +152,7 @@ body.loaded .hero h1 .line>span{transform:none}
 .btn .arr{transition:transform .3s var(--ease)}
 .btn:hover .arr{transform:translateX(5px)}
 .scroll-hint{
-  position:absolute;left:50%;bottom:40px;z-index:2;transform:translateX(-50%);
+  position:absolute;left:clamp(14px,2.2vw,28px);top:50%;z-index:2;transform:translateY(-50%);
   writing-mode:vertical-rl;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-dim);
   display:flex;align-items:center;gap:14px;
 }
