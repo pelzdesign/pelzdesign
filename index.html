@@ -77,8 +77,11 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
   border-bottom:1px solid transparent;
 }
 .nav.scrolled{background:var(--nav-bg);backdrop-filter:blur(14px);border-color:var(--line)}
-.logo{font-family:var(--font-display);font-weight:600;font-size:1.05rem;letter-spacing:.02em}
-.logo em{font-style:normal;color:var(--accent)}
+.logo{display:inline-flex;align-items:center;text-decoration:none}
+.logo-img{display:block;height:28px;width:auto}
+.logo .on-light{display:none}
+html[data-theme="light"] .logo .on-dark{display:none}
+html[data-theme="light"] .logo .on-light{display:block}
 .nav-links{display:flex;gap:30px;list-style:none}
 .nav-links a{
   font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);
@@ -270,6 +273,8 @@ html[data-theme="light"] .case-placeholder{background:radial-gradient(circle at 
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding:28px var(--pad);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;color:var(--ink-dim);font-size:.82rem}
 footer a:hover{color:var(--accent)}
+.foot-brand{display:inline-flex;align-items:center;gap:10px}
+.foot-brand .logo-img{height:22px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 @media(prefers-reduced-motion:reduce){.grain,.scroll-hint::after{animation:none}}
 </style>
@@ -280,7 +285,10 @@ footer a:hover{color:var(--accent)}
 <div class="loader" id="loader" aria-hidden="true"><span>Пельц<span style="color:var(--accent)">.</span></span></div>
 
 <header class="nav" id="nav">
-  <a class="logo" href="#top" aria-label="На главную">Пельц<em>.</em>design</a>
+  <a class="logo" href="#top" aria-label="Пельц.design — на главную">
+    <img class="logo-img on-dark" src="logo-white.svg" alt="Пельц.design" width="102" height="28">
+    <img class="logo-img on-light" src="logo-black.svg" alt="Пельц.design" width="102" height="28">
+  </a>
   <nav aria-label="Основная навигация">
     <ul class="nav-links">
       <li><a href="#about">О себе</a></li>
@@ -471,7 +479,13 @@ footer a:hover{color:var(--accent)}
 </main>
 
 <footer>
-  <span>© 2026 Аркадий · Пельц.design</span>
+  <span class="foot-brand">
+    <a class="logo" href="#top" aria-label="Пельц.design — наверх">
+      <img class="logo-img on-dark" src="logo-white.svg" alt="Пельц.design" width="81" height="22">
+      <img class="logo-img on-light" src="logo-black.svg" alt="Пельц.design" width="81" height="22">
+    </a>
+    <span>© 2026 Аркадий</span>
+  </span>
   <span>Брендинг · UI/UX · Полиграфия</span>
   <a href="#top">Наверх ↑</a>
 </footer>
