@@ -69,8 +69,9 @@ GitHub Pages публикует файлы из корня ветки `main`: л
 4. Вернуть пункт меню: в шапке
    `<li data-nav="portfolio"><a href="#portfolio">Работы</a></li>`
    и в мобильном меню `<a data-nav="portfolio" href="#portfolio">Работы</a>`.
-5. Убрать `<meta name="robots" content="noindex, nofollow">` со страницы `works.html`,
-   если она остаётся как отдельная страница, либо удалить `works.html`.
+5. Если `works.html` остаётся отдельной страницей — убрать у неё
+   `<meta name="robots" content="noindex, nofollow">` и плашку
+   `<p class="works-draft">…</p>`; иначе просто удалить `works.html`.
 6. Закоммитить и запушить в `main`.
 
 После переноса секция получает номер автоматически, а страница `works.html`
