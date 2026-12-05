@@ -1,16 +1,19 @@
 /* Пельц.design — интерактивный демо-сценарий «бот вместо первого звонка».
-   Полностью фронтовый симулятор: без бэкенда, заявок и внешних сервисов.
-   Ответы не отправляются — по кнопке «Оставить контакт» они подставляются
-   в сообщение обычной формы на этой же странице. */
+   Квиз на «сайте завода» → ответы попадают в пример мессенджера на телефоне.
+   Полностью фронтовый симулятор: без бэкенда, отправки данных и CRM. */
 (function () {
   "use strict";
 
-  var messages = document.getElementById("demoMessages");
-  var options = document.getElementById("demoOptions");
-  if (!messages || !options) return;
+  var quizOptions = document.getElementById("demoQuizOptions");
+  var quizQuestion = document.getElementById("demoQuestion");
+  var quizStep = document.getElementById("demoStep");
+  var phone = document.getElementById("demoPhoneMessages");
+  if (!quizOptions || !quizQuestion || !quizStep || !phone) return;
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var state = {};
+  var current = 0;
+  var answers = {};
+  var focusAfterRender = false;
 
   var TYPES = [
     { label: "Каркасные сооружения и ангары", value: "frame" },
@@ -29,6 +32,11 @@
     { label: "Свыше 2 000 000 ₽", value: "high" },
     { label: "Пока не определён", value: "unknown" }
   ];
+  var STEPS = [
+    { key: "type", question: "Что нужно изготовить?", options: TYPES, bot: "Принято. Есть чертежи или ТЗ?" },
+    { key: "drawings", question: "Есть чертежи или ТЗ?", options: DRAWINGS, bot: "Ориентировочный объём или бюджет?" },
+    { key: "budget", question: "Ориентировочный бюджет?", options: BUDGETS, bot: null }
+  ];
   var TERMS = {
     frame: "14–21 день",
     stairs: "7–12 дней",
@@ -39,16 +47,17 @@
     return new Promise(function (resolve) { setTimeout(resolve, reduceMotion ? 40 : ms); });
   }
 
-  function scrollChat() {
-    messages.scrollTop = messages.scrollHeight;
+  function scrollPhone() {
+    phone.scrollTop = phone.scrollHeight;
   }
 
-  function addMessage(text, kind) {
+  function addPhone(text, kind, extra) {
     var el = document.createElement("div");
-    el.className = "demo-msg is-" + kind;
+    el.className = "demo-msg is-" + kind + (extra ? " " + extra : "");
+    if (extra === "is-typing") el.setAttribute("aria-label", "Бот печатает");
     el.textContent = text;
-    messages.appendChild(el);
-    scrollChat();
+    phone.appendChild(el);
+    scrollPhone();
     return el;
   }
 
@@ -57,128 +66,104 @@
     el.className = "demo-msg is-bot is-typing";
     el.setAttribute("aria-label", "Бот печатает");
     el.innerHTML = "<span></span><span></span><span></span>";
-    messages.appendChild(el);
-    scrollChat();
+    phone.appendChild(el);
+    scrollPhone();
     return el;
   }
 
-  function disableOptions(except) {
-    options.querySelectorAll("button").forEach(function (b) {
-      if (b !== except) b.disabled = true;
-    });
+  async function botSay(text, after) {
+    var typing = addTyping();
+    await pause(550);
+    typing.remove();
+    addPhone(text, "bot");
+    if (after) after();
   }
 
-  function renderOptions(list, handler) {
-    options.innerHTML = "";
-    list.forEach(function (item) {
+  function renderQuestion() {
+    var step = STEPS[current];
+    quizStep.textContent = "Шаг " + (current + 1) + " из 3";
+    quizQuestion.textContent = step.question;
+    quizOptions.innerHTML = "";
+    step.options.forEach(function (opt) {
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "demo-option" + (item.primary ? " is-primary" : "") + (item.quiet ? " is-quiet" : "");
-      b.textContent = item.label;
-      b.addEventListener("click", function () {
-        disableOptions(b);
-        handler(item);
-      });
-      options.appendChild(b);
+      b.className = "demo-quiz-option";
+      b.textContent = opt.label;
+      b.addEventListener("click", function () { choose(opt); });
+      quizOptions.appendChild(b);
     });
+    if (focusAfterRender) {
+      focusAfterRender = false;
+      var first = quizOptions.querySelector("button");
+      if (first) first.focus({ preventScroll: true });
+    }
   }
 
-  function focusFirstOption() {
-    var first = options.querySelector("button");
-    if (first) first.focus({ preventScroll: true });
-  }
-
-  async function reply(text, next) {
-    var typing = addTyping();
-    await pause(650);
-    typing.remove();
-    addMessage(text, "bot");
-    if (next) next();
-    focusFirstOption();
+  function disableQuiz() {
+    quizOptions.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
   }
 
   function resultText() {
-    var head = TERMS[state.type]
-      ? "Спасибо! Предварительный срок изготовления: " + TERMS[state.type] + "."
-      : "Спасибо! Для такой задачи точный срок инженер назовёт после короткого уточнения.";
-    var docs = state.drawings === "yes"
-      ? "Точную смету подготовит инженер после проверки чертежей."
-      : "Инженер поможет с расчётом — чертежи не обязательны.";
-    return head + " " + docs + " Оставьте контакт — передам ему ваш бриф.";
+    var term = TERMS[answers.type.value];
+    return term
+      ? "Предварительный срок изготовления: " + term + ". Точную смету инженер уточнит после проверки вводных."
+      : "Точный срок инженер назовёт после короткого уточнения.";
   }
 
-  function goToForm() {
-    var message = document.getElementById("fMsg");
-    if (message && !message.value.trim()) {
-      message.value =
-        "Демо-бот: нужен расчёт металлоконструкций.\n" +
-        "Тип: " + state.typeLabel + ".\n" +
-        "Чертежи: " + state.drawingsLabel + ".\n" +
-        "Бюджет: " + state.budgetLabel + ".";
-      message.dispatchEvent(new Event("input", { bubbles: true }));
+  function summaryText() {
+    return "Заявка с сайта\n" +
+      "Тип: " + answers.type.label + "\n" +
+      "Чертежи: " + answers.drawings.label + "\n" +
+      "Бюджет: " + answers.budget.label;
+  }
+
+  function showResult() {
+    quizStep.textContent = "Готово";
+    quizQuestion.textContent = "Заявка у инженера";
+    quizOptions.innerHTML = "";
+    var p = document.createElement("p");
+    p.className = "demo-quiz-result";
+    var term = TERMS[answers.type.value];
+    p.innerHTML = term
+      ? "Предварительный срок: <strong>" + term + "</strong>. Бриф с ответами уже в мессенджере."
+      : "Точный срок инженер назовёт после уточнения. Бриф с ответами уже в мессенджере.";
+    quizOptions.appendChild(p);
+    var again = document.createElement("button");
+    again.type = "button";
+    again.className = "demo-quiz-restart";
+    again.textContent = "Пройти заново";
+    again.addEventListener("click", function () { start(true); });
+    quizOptions.appendChild(again);
+  }
+
+  async function choose(opt) {
+    var step = STEPS[current];
+    answers[step.key] = opt;
+    focusAfterRender = quizOptions.contains(document.activeElement);
+    disableQuiz();
+    addPhone(opt.label, "user");
+
+    if (current < STEPS.length - 1) {
+      current++;
+      await botSay(step.bot, renderQuestion);
+    } else {
+      await botSay(resultText());
+      addPhone(summaryText(), "bot", "is-card");
+      await botSay("Передал бриф инженеру — он свяжется с вами.");
+      showResult();
     }
-    addMessage("Бриф собран — форма ниже уже заполнена.", "system");
-    var contact = document.getElementById("contact");
-    if (contact) contact.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-    var name = document.getElementById("fName");
-    if (name) setTimeout(function () { name.focus({ preventScroll: true }); }, reduceMotion ? 0 : 450);
   }
 
-  function chooseType(item) {
-    state.type = item.value;
-    state.typeLabel = item.label;
-    addMessage(item.label, "user");
-    reply("Принято. Есть чертежи или ТЗ?", function () {
-      renderOptions(DRAWINGS, chooseDrawings);
-    });
+  function start(shouldFocus) {
+    current = 0;
+    answers = {};
+    focusAfterRender = !!shouldFocus;
+    phone.innerHTML = "";
+    addPhone("Здравствуйте! Это бот завода.", "bot");
+    addPhone("Сюда попадают заявки с сайта — уточню детали.", "bot");
+    addPhone("Отвечайте на вопросы слева, я соберу бриф.", "bot");
+    renderQuestion();
   }
 
-  function chooseDrawings(item) {
-    state.drawings = item.value;
-    state.drawingsLabel = item.label;
-    addMessage(item.label, "user");
-    reply("Ориентировочный объём или бюджет — чтобы дать реалистичную вилку.", function () {
-      renderOptions(BUDGETS, chooseBudget);
-    });
-  }
-
-  function chooseBudget(item) {
-    state.budget = item.value;
-    state.budgetLabel = item.label;
-    addMessage(item.label, "user");
-    var status = addMessage("⏳ Анализирую параметры…", "system");
-    setTimeout(function () {
-      status.remove();
-      addMessage(resultText(), "bot");
-      renderOptions([
-        { label: "Оставить контакт", value: "lead", primary: true },
-        { label: "Пройти заново", value: "restart", quiet: true }
-      ], function (choice) {
-        if (choice.value === "restart") start();
-        else goToForm();
-      });
-      focusFirstOption();
-    }, reduceMotion ? 150 : 900);
-  }
-
-  function start() {
-    state = {};
-    messages.innerHTML = "";
-    options.innerHTML = "";
-    addMessage("Здравствуйте! Помогу собрать данные для расчёта металлоконструкций. Что нужно изготовить?", "bot");
-    addMessage("Это демо: 4 шага, меньше минуты. Ответы никуда не отправляются.", "system");
-    renderOptions(TYPES, chooseType);
-  }
-
-  var generic = document.querySelector("[data-demo-generic]");
-  if (generic) {
-    generic.addEventListener("click", function () {
-      var message = document.getElementById("fMsg");
-      if (message && !message.value.trim()) {
-        message.value = "Интересует бот для приёма заявок — хочу обсудить сценарий под свой бизнес.";
-      }
-    });
-  }
-
-  start();
+  start(false);
 })();

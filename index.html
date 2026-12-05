@@ -172,24 +172,52 @@
     <div class="demo-grid">
       <div class="demo-copy reveal">
         <p class="demo-kicker">Демо-сценарий · Производство</p>
-        <p class="demo-lead">Клиент теряется в каталоге, а менеджер тратит час на уточнение ТЗ. Бот задаёт несколько вопросов и передаёт инженеру структурированную заявку — без звонка и переписки.</p>
+        <p class="demo-lead">Клиент теряется в каталоге, а менеджер тратит час на уточнение ТЗ. Квиз на сайте собирает параметры и отправляет их в мессенджер — инженер получает структурированную заявку без звонка и переписки.</p>
         <ul class="demo-points">
-          <li>Клиент проходит путь сам — в удобное время.</li>
-          <li>В заявке сразу тип конструкции, чертежи и бюджет.</li>
-          <li>Инженер звонит подготовленным, а не начинает с нуля.</li>
+          <li>Клиент проходит квиз на сайте — в удобное время.</li>
+          <li>Ответы сразу попадают в мессенджер, к боту.</li>
+          <li>Инженер получает бриф, а не «здравствуйте, хочу ангар».</li>
         </ul>
-        <a class="btn btn-ghost demo-cta" href="#contact" data-demo-generic>Хочу такой сценарий</a>
+        <a class="btn btn-ghost demo-cta" href="#contact">Хочу такой сценарий</a>
       </div>
       <div class="demo-widget reveal">
-        <div class="demo-chat">
-          <div class="demo-chat-head">
-            <span class="demo-chat-title">Расчёт металлоконструкций</span>
-            <span class="demo-badge">демо</span>
+        <div class="demo-scene">
+          <div class="demo-browser">
+            <div class="demo-browser-bar" aria-hidden="true">
+              <span class="demo-dot"></span><span class="demo-dot"></span><span class="demo-dot"></span>
+              <span class="demo-url">zavod-mk.example</span>
+            </div>
+            <div class="demo-site">
+              <div class="demo-site-head" aria-hidden="true">
+                <span class="demo-site-logo">ЗАВОД МК</span>
+                <span class="demo-site-nav">Каталог · Производство · Контакты</span>
+              </div>
+              <div class="demo-site-copy" aria-hidden="true">
+                <p class="demo-site-kicker">Металлоконструкции для промышленности</p>
+                <p class="demo-site-title">Рассчитайте стоимость за минуту</p>
+              </div>
+              <div class="demo-quiz" id="demoQuiz" aria-label="Демонстрационный квиз">
+                <div class="demo-quiz-top">
+                  <span id="demoStep">Шаг 1 из 3</span>
+                  <span class="demo-badge">демо</span>
+                </div>
+                <p class="demo-quiz-q" id="demoQuestion" aria-live="polite">Что нужно изготовить?</p>
+                <div class="demo-quiz-options" id="demoQuizOptions"></div>
+              </div>
+            </div>
           </div>
-          <div class="demo-messages" id="demoMessages" role="log" aria-live="polite" aria-label="Диалог с демонстрационным ботом"></div>
-          <div class="demo-options" id="demoOptions"></div>
+
+          <div class="demo-phone" aria-label="Пример переписки с ботом">
+            <div class="demo-phone-screen">
+              <div class="demo-phone-head">
+                <span class="demo-phone-title">Telegram · бот завода</span>
+                <span class="demo-badge">демо</span>
+              </div>
+              <div class="demo-phone-chat" id="demoPhoneMessages" role="log" aria-live="polite"></div>
+            </div>
+          </div>
         </div>
-        <p class="demo-note">Демонстрационный сценарий: сроки и суммы — пример, не оферта.</p>
+        <p class="demo-note">Демонстрационный сценарий: квиз на сайте, ответы уходят в мессенджер. Сроки и суммы — пример, не оферта.</p>
         <noscript><p class="demo-note">Для интерактивного демо нужен JavaScript — напишите мне, и я покажу сценарий в переписке.</p></noscript>
       </div>
     </div>
