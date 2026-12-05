@@ -201,8 +201,21 @@ section[data-num]:not([hidden]){counter-increment:sec}
 .reveal.in{opacity:1;transform:none}
 
 /* ---------- about ---------- */
-.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,6vw,80px)}
-.about-grid>*,.about-body,.about-facts,.about-facts>*{min-width:0}
+.about-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(32px,5vw,72px);align-items:center}
+.about-grid>*,.about-body,.about-facts,.about-facts>*,.about-content{min-width:0}
+.about-photo{position:relative;display:flex;justify-content:center;margin:0;isolation:isolate}
+.about-photo::before{
+  content:"";position:absolute;left:50%;top:48%;z-index:-1;
+  width:104%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle at 50% 45%,var(--accent),transparent 68%);
+  opacity:.22;filter:blur(16px);
+}
+.about-photo img{
+  display:block;width:100%;max-width:440px;height:auto;
+  filter:drop-shadow(0 26px 44px rgba(0,0,0,.18));
+  -webkit-mask-image:linear-gradient(to bottom,#000 95%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 95%,transparent 100%);
+}
 .about-lead{font-family:var(--font-display);font-weight:300;font-size:clamp(1.3rem,2.6vw,2rem);line-height:1.35}
 .about-lead .hl{color:var(--accent)}
 .about-body p{color:var(--ink-dim);margin-bottom:1.1em;max-width:56ch}
@@ -211,8 +224,8 @@ section[data-num]:not([hidden]){counter-increment:sec}
 .fact{background:var(--bg);padding:22px 20px}
 .fact b{display:block;font-family:var(--font-display);font-weight:600;font-size:clamp(1.4rem,3vw,2.2rem);color:var(--ink)}
 .fact span{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim)}
-@media(max-width:900px){.about-grid{grid-template-columns:1fr}}
-@media(max-width:600px){.about-facts{grid-template-columns:1fr}}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr}.about-photo{max-width:380px;margin:0 auto}}
+@media(max-width:600px){.about-facts{grid-template-columns:1fr}.about-photo{max-width:340px}}
 
 /* ---------- services ---------- */
 .services{background:var(--bg-2);border-block:1px solid var(--line)}
