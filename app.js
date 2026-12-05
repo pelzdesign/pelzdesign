@@ -64,6 +64,21 @@
     }, { passive: true });
   }
 
+  /* ---------- полоса прогресса прокрутки ---------- */
+  var scrollBar = document.getElementById("scrollBar");
+  function paintScrollBar() {
+    if (!scrollBar) return;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var value = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+    scrollBar.style.width = value + "%";
+  }
+  if (scrollBar) {
+    paintScrollBar();
+    window.addEventListener("scroll", paintScrollBar, { passive: true });
+    window.addEventListener("resize", paintScrollBar);
+    window.addEventListener("load", paintScrollBar);
+  }
+
   /* ---------- плавные якоря на той же странице ---------- */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener("click", function (e) {
