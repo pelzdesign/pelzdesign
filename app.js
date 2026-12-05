@@ -64,6 +64,31 @@
     }, { passive: true });
   }
 
+  /* ---------- параллакс портрета в «О себе» ---------- */
+  var about = document.getElementById("about");
+  var aboutPhoto = about ? about.querySelector(".about-photo") : null;
+  if (about && aboutPhoto && !reduceMotion) {
+    var aboutTick = false;
+    var paintAbout = function () {
+      aboutTick = false;
+      var rect = about.getBoundingClientRect();
+      var center = rect.top + rect.height / 2;
+      var half = (window.innerHeight + rect.height) / 2;
+      var progress = Math.max(-1, Math.min(1, (window.innerHeight / 2 - center) / half));
+      var shift = progress < 0 ? progress * 24 : progress * 56;
+      aboutPhoto.style.setProperty("--about-shift", shift.toFixed(1) + "px");
+    };
+    var onAboutScroll = function () {
+      if (!aboutTick) {
+        aboutTick = true;
+        requestAnimationFrame(paintAbout);
+      }
+    };
+    window.addEventListener("scroll", onAboutScroll, { passive: true });
+    window.addEventListener("resize", onAboutScroll);
+    paintAbout();
+  }
+
   /* ---------- полоса прогресса прокрутки ---------- */
   var scrollBar = document.getElementById("scrollBar");
   function paintScrollBar() {
