@@ -8,6 +8,7 @@
   var quizQuestion = document.getElementById("demoQuestion");
   var quizStep = document.getElementById("demoStep");
   var phone = document.getElementById("demoPhoneMessages");
+  var phoneEl = document.querySelector(".demo-phone");
   if (!quizOptions || !quizQuestion || !quizStep || !phone) return;
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -57,6 +58,7 @@
     if (extra === "is-typing") el.setAttribute("aria-label", "Бот печатает");
     el.textContent = text;
     phone.appendChild(el);
+    if (kind === "user" && phoneEl) phoneEl.classList.add("has-messages");
     scrollPhone();
     return el;
   }
@@ -159,6 +161,7 @@
     answers = {};
     focusAfterRender = !!shouldFocus;
     phone.innerHTML = "";
+    if (phoneEl) phoneEl.classList.remove("has-messages");
     addPhone("Здравствуйте! Это бот завода.", "bot");
     addPhone("Сюда попадают заявки с сайта — уточню детали.", "bot");
     addPhone("Отвечайте на вопросы слева, я соберу бриф.", "bot");

@@ -195,12 +195,29 @@
 
         <div class="demo-phone-col">
           <div class="demo-phone" aria-label="Пример переписки с ботом">
+            <span class="demo-island" aria-hidden="true"></span>
             <div class="demo-phone-screen">
+              <div class="demo-status" aria-hidden="true">
+                <span>9:41</span>
+                <span class="demo-status-icons"><i></i><i></i><i></i></span>
+              </div>
               <div class="demo-phone-head">
-                <span class="demo-phone-title">Telegram · бот завода</span>
+                <span class="demo-avatar" aria-hidden="true">МК</span>
+                <span class="demo-phone-id">
+                  <b>Бот завода</b>
+                  <small>онлайн</small>
+                </span>
                 <span class="demo-badge">демо</span>
               </div>
               <div class="demo-phone-chat" id="demoPhoneMessages" role="log" aria-live="polite"></div>
+              <div class="demo-phone-hint" id="demoPhoneHint" aria-hidden="true">
+                <span>↙</span>
+                Ответы из квиза появятся здесь
+              </div>
+              <div class="demo-composer" aria-hidden="true">
+                <span>Сообщение</span>
+                <span class="demo-send">↑</span>
+              </div>
             </div>
           </div>
           <p class="demo-caption">Ответы приходят в Telegram</p>
