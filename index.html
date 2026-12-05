@@ -118,12 +118,16 @@
 
   <!-- ABOUT -->
   <section id="about" data-block="about" data-num>
-    <div class="sec-head reveal"><span class="sec-num" aria-hidden="true"></span><h2 class="sec-title">О себе</h2></div>
     <div class="about-grid">
       <figure class="about-photo reveal">
-        <img src="images/arkadiy-about.webp" alt="Аркадий Пельц, графический дизайнер" width="1500" height="1875" loading="lazy" decoding="async">
+        <picture>
+          <source media="(max-width:900px)" srcset="images/arkadiy-about-mobile.webp">
+          <img src="images/arkadiy-about.webp" alt="Аркадий Пельц, графический дизайнер" width="1500" height="1875" loading="lazy" decoding="async">
+        </picture>
       </figure>
+      <div class="about-divider" aria-hidden="true"></div>
       <div class="about-content">
+        <div class="sec-head about-head reveal"><span class="sec-num" aria-hidden="true"></span><h2 class="sec-title">О себе</h2></div>
         <p class="about-lead reveal">Дизайн — это не про стаж. Это про <span class="hl">десятки похожих задач</span> и понимание, где начинаются <span class="hl">дорогие ошибки</span>.</p>
         <div class="about-body">
           <p class="reveal">Я не передаю макеты по цепочке — веду проект лично. Собираю визуал так, чтобы он одинаково работал на экране смартфона, на сайте и в печатном каталоге.</p>
