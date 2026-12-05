@@ -225,9 +225,9 @@ section[data-num]:not([hidden]){counter-increment:sec}
 
 /* десктоп: портрет крупно слева, низ уходит под «Услуги» */
 @media(min-width:1400px){
-  .about-photo{position:absolute;left:0;top:-90px;width:auto;height:calc(100% + 260px);z-index:0}
+  .about-photo{position:absolute;left:0;top:-35px;width:640px;height:auto;z-index:0}
   .about-content{grid-column:2}
-  .about-photo img{height:100%;width:auto;max-width:none;transform:translate3d(0,var(--about-shift,0),0)}
+  .about-photo img{width:100%;height:auto;max-width:none;transform:translate3d(0,var(--about-shift,0),0)}
   .about-photo::before{transform:translate(-50%,-50%) translate3d(0,calc(var(--about-shift,0) * .45),0)}
 }
 
