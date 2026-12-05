@@ -180,33 +180,20 @@
         </ul>
         <a class="btn btn-ghost demo-cta" href="#contact">Хочу такой сценарий</a>
       </div>
-      <div class="demo-widget reveal">
-        <div class="demo-scene">
-          <div class="demo-browser">
-            <div class="demo-browser-bar" aria-hidden="true">
-              <span class="demo-dot"></span><span class="demo-dot"></span><span class="demo-dot"></span>
-              <span class="demo-url">zavod-mk.example</span>
+      <div class="demo-body reveal">
+        <div class="demo-quiz-col">
+          <div class="demo-quiz" id="demoQuiz" aria-label="Демонстрационный квиз">
+            <div class="demo-quiz-top">
+              <span id="demoStep">Шаг 1 из 3</span>
+              <span class="demo-badge">демо</span>
             </div>
-            <div class="demo-site">
-              <div class="demo-site-head" aria-hidden="true">
-                <span class="demo-site-logo">ЗАВОД МК</span>
-                <span class="demo-site-nav">Каталог · Производство · Контакты</span>
-              </div>
-              <div class="demo-site-copy" aria-hidden="true">
-                <p class="demo-site-kicker">Металлоконструкции для промышленности</p>
-                <p class="demo-site-title">Рассчитайте стоимость за минуту</p>
-              </div>
-              <div class="demo-quiz" id="demoQuiz" aria-label="Демонстрационный квиз">
-                <div class="demo-quiz-top">
-                  <span id="demoStep">Шаг 1 из 3</span>
-                  <span class="demo-badge">демо</span>
-                </div>
-                <p class="demo-quiz-q" id="demoQuestion" aria-live="polite">Что нужно изготовить?</p>
-                <div class="demo-quiz-options" id="demoQuizOptions"></div>
-              </div>
-            </div>
+            <p class="demo-quiz-q" id="demoQuestion" aria-live="polite">Что нужно изготовить?</p>
+            <div class="demo-quiz-options" id="demoQuizOptions"></div>
           </div>
+          <p class="demo-caption">Квиз на странице завода</p>
+        </div>
 
+        <div class="demo-phone-col">
           <div class="demo-phone" aria-label="Пример переписки с ботом">
             <div class="demo-phone-screen">
               <div class="demo-phone-head">
@@ -216,11 +203,12 @@
               <div class="demo-phone-chat" id="demoPhoneMessages" role="log" aria-live="polite"></div>
             </div>
           </div>
+          <p class="demo-caption">Ответы приходят в Telegram</p>
         </div>
-        <p class="demo-note">Демонстрационный сценарий: квиз на сайте, ответы уходят в мессенджер. Сроки и суммы — пример, не оферта.</p>
-        <noscript><p class="demo-note">Для интерактивного демо нужен JavaScript — напишите мне, и я покажу сценарий в переписке.</p></noscript>
       </div>
     </div>
+    <p class="demo-note">Демонстрационный сценарий: квиз на странице завода, ответы уходят в мессенджер. Сроки и суммы — пример, не оферта.</p>
+    <noscript><p class="demo-note">Для интерактивного демо нужен JavaScript — напишите мне, и я покажу сценарий в переписке.</p></noscript>
   </section>
 
   <!-- PROCESS -->
