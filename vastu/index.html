@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className += " js";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Васту для современной жизни — Татьяна Пельц | Екатеринбург и онлайн</title>
+<meta name="description" content="Васту — это эргономика пространства, проверенная временем. Помогаю найти дисбаланс в планировке и исправить его цветом, светом и расстановкой мебели. Карта, разбор, консультация.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Пространство, которое работает на вас — Татьяна Пельц">
+<meta property="og:description" content="Васту для современной жизни: карта пространства, разбор, консультация. Онлайн и в Екатеринбурге.">
+<meta name="theme-color" content="#F7F1E7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23F7F1E7'/%3E%3Cpath d='M22 46V18h9.5a9 9 0 0 1 0 18H22' fill='none' stroke='%23C08A2E' stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/vastu.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<header class="nav" id="nav">
+  <!-- логотип: заменить текстовый lockup на SVG из прайса -->
+  <a class="brand" href="#top" aria-label="Пельц.дизайн — пространство по васту">
+    <span class="brand__name">PELZDESIGN</span>
+    <span class="brand__sub">пространство по васту</span>
+  </a>
+
+  <nav class="nav__links" aria-label="Разделы страницы">
+    <a href="#about" data-nav="about">О Татьяне</a>
+    <a href="#services" data-nav="services">Услуги</a>
+    <a href="#process" data-nav="process">Процесс</a>
+    <a href="#calc" data-nav="calculator">Расчёт</a>
+    <a href="#faq" data-nav="faq">Вопросы</a>
+  </nav>
+
+  <div class="nav__right">
+    <a class="nav__cta" href="#contact">Записаться</a>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu__links" aria-label="Мобильное меню">
+    <a href="#about">О Татьяне</a>
+    <a href="#services">Услуги</a>
+    <a href="#process">Процесс</a>
+    <a href="#calc">Расчёт</a>
+    <a href="#faq">Вопросы</a>
+    <a href="#contact">Записаться</a>
+  </nav>
+  <p class="menu__meta">Екатеринбург · онлайн по всему миру</p>
+</div>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero__head">
+      <p class="kicker">Васту для современной жизни</p>
+      <h1 class="hero__title">
+        <span class="line"><span>Пространство,</span></span>
+        <span class="line"><span>которое работает</span></span>
+        <span class="line"><span>на вас</span></span>
+      </h1>
+    </div>
+
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="hero__lead">Васту — это не магия и не амулеты. Это эргономика пространства, проверенная временем. Помогаю найти дисбаланс в планировке и исправить его цветом, светом и расстановкой мебели — без сноса стен и мистического тумана.</p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#contact">Записаться на разбор <span class="arr">→</span></a>
+          <a class="btn btn--ghost" href="#calc">Рассчитать стоимость</a>
+        </div>
+        <p class="badges">
+          <span>✦ Карта пространства — 1 380 ₽</span>
+          <span>✦ Экспресс-разбор — от 3 380 ₽</span>
+        </p>
+      </div>
+
+      <div class="hero__media">
+        <div class="frame">
+          <img src="assets/img/hero-plate.webp" width="1200" height="1200" alt="Фрагмент интерьера и схема васту: компас, стороны света, стихии">
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+        </div>
+        <p class="hero__caption">Зоны дома, стороны света, стихии</p>
+      </div>
+    </div>
+    <span class="scroll-hint" aria-hidden="true">Листайте</span>
+  </section>
+
+  <!-- MARQUEE (выключена по умолчанию) -->
+  <div class="marquee" data-block="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Васту-карта</span><i>✦</i>
+      <span>Разбор перед покупкой</span><i>✦</i>
+      <span>Экспресс-разбор</span><i>✦</i>
+      <span>Консультация</span><i>✦</i>
+      <span>Сопровождение</span><i>✦</i>
+      <span>Ратна Дьяи</span><i>✦</i>
+      <span>Телеграм-канал</span><i>✦</i>
+      <span>Васту-карта</span><i>✦</i>
+      <span>Разбор перед покупкой</span><i>✦</i>
+      <span>Экспресс-разбор</span><i>✦</i>
+      <span>Консультация</span><i>✦</i>
+      <span>Сопровождение</span><i>✦</i>
+      <span>Ратна Дьяи</span><i>✦</i>
+      <span>Телеграм-канал</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- 01 · ABOUT -->
+  <section class="block" id="about" data-block="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">О Татьяне Пельц</h2>
+      </div>
+
+      <p class="lead about__lead">Я работаю с квартирами и домами: строю карту пространства, нахожу «слепые» зоны и предлагаю коррекции. Мой подход основан на логике, а не на вере.</p>
+      <div class="about__body">
+        <p>Вы получаете не эзотерический трактат, а понятную инструкцию: что, куда поставить и почему это сделает вашу жизнь спокойнее. Консультирую онлайн по всему миру и выезжаю на объекты в Екатеринбурге.</p>
+      </div>
+
+      <div class="about-cards">
+        <article class="about-card">
+          <svg class="about-card__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <path d="M4.5 4.5h9v9h-9zM14.5 14.5h13v13h-13z"/>
+            <path d="M4.5 9h9M9 4.5v9M14.5 19.5h13M14.5 24.5h8"/>
+          </svg>
+          <h3>Без сноса стен и ремонта</h3>
+          <p>90% дисбалансов корректируются перестановкой мебели, правильным освещением, цветом и декором. Работаем с готовым интерьером.</p>
+        </article>
+
+        <article class="about-card">
+          <svg class="about-card__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <path d="M8 3.5h11l5.5 5.5v19.5H8z"/>
+            <path d="M19 3.5V9h5.5M11.5 14h9M11.5 18.5h9M11.5 23h6"/>
+          </svg>
+          <h3>Понятный результат, а не эзотерика</h3>
+          <p>Вы получаете чёткую PDF-инструкцию и схемы. Всё переведено на язык современного дизайна и эргономики.</p>
+        </article>
+
+        <article class="about-card">
+          <svg class="about-card__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <path d="M16 3.5 27 7v9c0 7-5 11-11 12.5C10 27 5 23 5 16V7z"/>
+            <path d="m11 16 3.5 3.5L21.5 12"/>
+          </svg>
+          <h3>Фиксированная стоимость</h3>
+          <p>Цена оговаривается до начала работ после короткого брифа. Никаких скрытых доплат или навязанных покупок «корректоров».</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · SERVICES -->
+  <section class="block block--tint" id="services" data-block="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">Услуги и цены</h2>
+      </div>
+      <p class="lead sec-lead">Цены указаны за один объект. Итоговая сумма фиксируется после брифа.</p>
+
+      <!-- уровень 1 -->
+      <div class="tier">
+        <div class="tier__head">
+          <span class="tier__num">01</span>
+          <span class="tier__label">Понять дом</span>
+          <span class="tier__line" aria-hidden="true"></span>
+        </div>
+
+        <article class="start-card">
+          <div class="start-card__price">1 380 <span>₽</span></div>
+          <div class="start-card__body">
+            <h3>Васту-карта</h3>
+            <p>Карта пространства в двух видах: по секторам и с божествами. PDF-файл, который открывается с телефона. Остаётся у вас навсегда для самостоятельной работы.</p>
+          </div>
+          <button class="btn btn--solid" data-buy="map">Купить карту <span class="arr">→</span></button>
+        </article>
+      </div>
+
+      <!-- уровень 2 -->
+      <div class="tier">
+        <div class="tier__head">
+          <span class="tier__num">02</span>
+          <span class="tier__label">Получить разбор</span>
+          <span class="tier__line" aria-hidden="true"></span>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-card__tag">Перед покупкой</span>
+            <h3>Разбор перед покупкой</h3>
+            <div class="service-card__price">1 780 <span>₽ за объект</span></div>
+            <p class="service-card__sub">5 000 ₽ — сравнение 2–3 объектов</p>
+            <p>Выбираете квартиру и хотите понять, чего ждать от каждого пространства? Получите голосовой разбор: как разворачивается пространство в каждом из вариантов.</p>
+            <a class="btn btn--ghost" href="#contact">Записаться <span class="arr">→</span></a>
+          </article>
+
+          <article class="service-card">
+            <span class="service-card__tag">Мини-аудит</span>
+            <h3>Экспресс-разбор</h3>
+            <div class="service-card__price">от 3 380 <span>₽</span></div>
+            <p class="service-card__sub">квартира, дом с участком</p>
+            <p>Где находятся зоны, что разместить, а что убрать. PDF с картой, выжимка рекомендаций и голосовые о том, как работать с дефектами. Плюс пара точечных коррекций дизайном.</p>
+            <a class="btn btn--ghost" href="#calc" data-calc="express">Рассчитать <span class="arr">→</span></a>
+          </article>
+
+          <article class="service-card service-card--accent">
+            <span class="service-card__tag">Полный разбор</span>
+            <h3>Полноценная консультация</h3>
+            <div class="service-card__price">от 14 880 <span>₽</span></div>
+            <p class="service-card__sub">PDF + Zoom 1,5–2 часа</p>
+            <p>Разбираем всё: цвет, ароматы, освещение, расположение комнат и мебели. Вы получаете понятный план действий и запись встречи.</p>
+            <a class="btn btn--solid" href="#calc" data-calc="consult">Рассчитать <span class="arr">→</span></a>
+          </article>
+        </div>
+
+        <details class="price-details">
+          <summary>Все варианты и цены</summary>
+          <div class="price-tables">
+            <div>
+              <p class="price-tables__title">Экспресс-разбор</p>
+              <table class="ptable">
+                <tbody>
+                  <tr><td>Квартира до 2 комнат</td><td>3 380 ₽</td></tr>
+                  <tr><td>Квартира более 2 комнат</td><td>3 980 ₽</td></tr>
+                  <tr><td>Каждый следующий этаж</td><td>+ 2 980 ₽</td></tr>
+                  <tr><td>Дом с участком, 1 этаж</td><td>6 980 ₽</td></tr>
+                  <tr><td>Дом с участком, 2 этажа</td><td>8 480 ₽</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <p class="price-tables__title">Полноценная консультация</p>
+              <table class="ptable">
+                <tbody>
+                  <tr><td>Студия</td><td>14 880 ₽</td></tr>
+                  <tr><td>1–2-комнатная</td><td>16 880 ₽</td></tr>
+                  <tr><td>3-комнатная и больше</td><td>18 880 ₽</td></tr>
+                  <tr><td>Каждый следующий этаж</td><td>+ 9 980 ₽</td></tr>
+                  <tr><td>Дом с участком</td><td>21 990 ₽</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- уровень 3 -->
+      <div class="tier">
+        <div class="tier__head">
+          <span class="tier__num">03</span>
+          <span class="tier__label">Довести до результата</span>
+          <span class="tier__line" aria-hidden="true"></span>
+        </div>
+
+        <div class="mini-grid">
+          <article class="mini">
+            <div class="mini__top">
+              <h3>Сопровождение</h3>
+              <div class="mini__price">4 900 <span>₽ / мес</span></div>
+            </div>
+            <p>Подключается после консультации. Помогаю задавать правильные вопросы и контролирую внедрение коррекций по мере вашего продвижения.</p>
+            <a class="mini__cta" href="#contact">Обсудить <span class="arr">→</span></a>
+          </article>
+
+          <article class="mini">
+            <div class="mini__top">
+              <h3>Установка корректоров</h3>
+              <div class="mini__price">по запросу</div>
+            </div>
+            <p>Корректор работает, только если стоит на своём месте и установлен правильно. Помогу подобрать место и установить так, чтобы он действительно работал.</p>
+            <a class="mini__cta" href="#contact">Обсудить <span class="arr">→</span></a>
+          </article>
+
+          <article class="mini">
+            <div class="mini__top">
+              <h3>Телеграм-канал</h3>
+              <div class="mini__price">1 880 <span>₽</span></div>
+            </div>
+            <p>Файлы с пошаговыми гайдами по коррекции зон. Платите один раз — доступ остаётся навсегда, канал регулярно пополняется.</p>
+            <a class="mini__cta" href="#contact" data-buy="channel">Купить доступ <span class="arr">→</span></a>
+          </article>
+        </div>
+      </div>
+
+      <!-- ритуальная часть -->
+      <div class="ritual">
+        <span class="label">Ритуальная часть · для тех, кто практикует</span>
+        <div class="ritual__row">
+          <div class="ritual__text">
+            <h3>Ритуал Ратна Дьяи</h3>
+            <p>Помощь в проведении главного ритуала: готовлю «волшебную микстуру», подготавливаю камни, сопровождаю по шагам. Вам остаётся главное — привести свою энергию в дом.</p>
+          </div>
+          <div class="ritual__price">9 980 <span>₽ онлайн · 15 880 ₽ вживую</span></div>
+          <a class="btn btn--ghost" href="#contact">Записаться <span class="arr">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · PROCESS -->
+  <section class="block" id="process" data-block="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title">Как проходит работа</h2>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step__num">01</span>
+          <h3>Знакомство</h3>
+          <p>15 минут в переписке: тип объекта, площадь, что беспокоит. Предлагаю формат и стоимость.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">02</span>
+          <h3>Вводные</h3>
+          <p>Вы присылаете план квартиры или дома, стороны света по компасу в телефоне и фото. Если чего-то нет — подскажу, как собрать.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">03</span>
+          <h3>Анализ</h3>
+          <p>Строю карту, проверяю зоны и дефекты. Готовлю персональный PDF и голосовые пояснения.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">04</span>
+          <h3>Разбор и коррекции</h3>
+          <p>Онлайн-встреча или голосовые сообщения. Дальше вы работаете по инструкции, я остаюсь на связи.</p>
+        </li>
+      </ol>
+
+      <p class="note">Сроки: карта — 1–2 дня, экспресс-разбор — 3–5 дней, консультация — 7–10 дней с момента получения плана.</p>
+    </div>
+  </section>
+
+  <!-- 04 · DELIVERABLES -->
+  <section class="block block--tint" id="deliverables" data-block="deliverables">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2 class="sec-title">Что вы получаете на руки</h2>
+      </div>
+
+      <div class="deliver">
+        <ul class="checks">
+          <li>Карта пространства в двух видах: по секторам и с божествами.</li>
+          <li>PDF с выжимкой рекомендаций и планом коррекций.</li>
+          <li>Голосовые сообщения: какие дефекты на что влияют и как с ними работать.</li>
+          <li>Чёткий план: что переставить, что добавить, что убрать.</li>
+        </ul>
+        <figure class="deliver__media">
+          <div class="frame frame--square">
+            <img src="assets/img/detail-compass.webp" width="760" height="760" alt="Фрагмент васту-карты: зона стихии воды и компас" loading="lazy">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+          </div>
+          <figcaption>Фрагмент карты: зона воды, стороны света</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · CALCULATOR -->
+  <section class="block" id="calc" data-block="calculator">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2 class="sec-title">Соберите предварительную стоимость</h2>
+      </div>
+      <p class="lead sec-lead">Узнайте ориентировочную цену за 30 секунд. Итоговая сумма подтверждается после короткого брифа и не меняется в процессе.</p>
+
+      <div class="calc">
+        <div class="calc__controls">
+          <div class="field">
+            <span class="field__label">Услуга</span>
+            <div class="seg" data-seg="service">
+              <button type="button" class="seg__btn is-on" data-value="express">Экспресс-разбор</button>
+              <button type="button" class="seg__btn" data-value="consult">Полноценная консультация</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field__label">Тип объекта</span>
+            <div class="seg" data-seg="object">
+              <button type="button" class="seg__btn is-on" data-value="flat">Квартира</button>
+              <button type="button" class="seg__btn" data-value="house">Дом с участком</button>
+            </div>
+          </div>
+
+          <div class="field" data-field="rooms">
+            <span class="field__label">Комнатность</span>
+            <div class="seg" data-seg="rooms">
+              <button type="button" class="seg__btn" data-value="studio">Студия</button>
+              <button type="button" class="seg__btn is-on" data-value="small">1–2 комнаты</button>
+              <button type="button" class="seg__btn" data-value="large">3 и более</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field__label">Этажность</span>
+            <div class="seg" data-seg="floors">
+              <button type="button" class="seg__btn is-on" data-value="1">1 этаж</button>
+              <button type="button" class="seg__btn" data-value="2">2 этажа</button>
+              <button type="button" class="seg__btn" data-value="3">3 и более</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc__result">
+          <span class="label label--light">Предварительно</span>
+          <p class="calc__summary" id="calc-result-text">Экспресс-разбор 1–2-комнатной квартиры, 1 этаж</p>
+          <div class="calc__price"><span id="calc-result-price">3 380</span><i>₽</i></div>
+          <a class="btn btn--gold" href="#contact" id="calc-cta">Записаться с этим расчётом <span class="arr">→</span></a>
+          <span class="calc__disclaimer">Итоговая сумма подтверждается после брифа и не меняется в процессе.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · FAQ -->
+  <section class="block block--tint" id="faq" data-block="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">06</span>
+        <h2 class="sec-title">Частые вопросы</h2>
+      </div>
+
+      <div class="faq">
+        <details class="faq__item">
+          <summary>У меня уже сделан ремонт. Всё пропало?</summary>
+          <p>Нет. В 90% случаев дефекты Васту корректируются перестановкой мебели, правильным освещением, цветом и декором. Вскрывать стены не придётся.</p>
+        </details>
+        <details class="faq__item">
+          <summary>А если я скептик и не верю в эзотерику?</summary>
+          <p>Отлично. Васту — это про геометрию и бытовые привычки. Относитесь к этому как к продвинутой системе организации эргономичного дома.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Обязательно ли покупать «корректоры»?</summary>
+          <p>Нет. Сначала мы используем бесплатные инструменты: планировку и декор. Корректоры — точечный инструмент усиления, а не обязательная покупка.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Как проходит работа онлайн?</summary>
+          <p>Точно так же эффективно, как и вживую. Вы присылаете план и фото, мы определяем стороны света по компасу в телефоне, и я готовлю разбор. Для онлайн-работы даже не нужно делать генеральную уборку перед съёмкой.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Можно ли вернуть деньги за цифровые продукты?</summary>
+          <p>Карта и доступ к каналу возврату не подлежат после выдачи файла. По разборам и консультациям условия обсуждаем индивидуально до начала работы.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · CONTACT -->
+  <section class="block" id="contact" data-block="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div class="contact__left">
+          <div class="sec-head">
+            <span class="sec-num">07</span>
+            <h2 class="sec-title">Давайте сделаем ваш дом местом силы</h2>
+          </div>
+          <p class="contact__lead">Расскажите кратко про объект. Я отвечу в течение дня и предложу оптимальный формат работы.</p>
+          <div class="contact__links">
+            <a href="https://vk.ru/pelts_tatyana_vastu" target="_blank" rel="noopener">VK <span class="arr">↗</span></a>
+            <a href="#" data-contact="telegram">Telegram <span class="arr">↗</span></a>
+            <a href="#" data-contact="max">Max <span class="arr">↗</span></a>
+            <a href="mailto:mail@pelz.design">mail@pelz.design <span class="arr">↗</span></a>
+          </div>
+        </div>
+
+        <form class="form" id="form" novalidate>
+          <div class="form__row">
+            <label class="form__field">
+              <span>Имя</span>
+              <input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться" required>
+            </label>
+            <label class="form__field">
+              <span>Telegram, Max или телефон</span>
+              <input type="text" name="contact" autocomplete="tel" placeholder="@username или +7…" required>
+            </label>
+          </div>
+
+          <label class="form__field">
+            <span>Тип объекта</span>
+            <select name="object">
+              <option>Квартира</option>
+              <option>Дом с участком</option>
+              <option>Выбираю объект между несколькими</option>
+            </select>
+          </label>
+
+          <label class="form__field">
+            <span>Комментарий</span>
+            <textarea name="message" rows="3" placeholder="Площадь, этаж, что беспокоит или какая услуга интересует"></textarea>
+          </label>
+
+          <label class="form__check">
+            <input type="checkbox" name="consent" required checked>
+            <span>Согласен с <a href="#">политикой обработки персональных данных</a></span>
+          </label>
+
+          <input type="hidden" name="calc_service" id="field-service">
+          <input type="hidden" name="calc_object" id="field-object">
+          <input type="hidden" name="calc_rooms" id="field-rooms">
+          <input type="hidden" name="calc_floors" id="field-floors">
+          <input type="hidden" name="calc_price" id="field-price">
+
+          <div class="form__bottom">
+            <button class="btn btn--solid" type="submit">Отправить заявку и получить расчёт <span class="arr">→</span></button>
+            <span class="form__status" id="form-status" role="status"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <span class="brand__name">PELZDESIGN</span>
+      <span class="footer__sub">© 2026 Пельц.дизайн · пространство по Васту · онлайн и офлайн</span>
+    </div>
+    <div class="footer__legal">
+      <a href="#">Оферта</a>
+      <a href="#">Политика конфиденциальности</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<button class="dev-toggle" id="dev-toggle" type="button">Блоки</button>
+<aside class="dev-panel" id="dev-panel" hidden>
+  <p class="dev-panel__title">Прототип · блоки</p>
+  <div class="dev-panel__list" id="dev-list"></div>
+  <p class="dev-panel__note">Отключение блока убирает его из страницы и меню.</p>
+</aside>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
