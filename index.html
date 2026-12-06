@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru" data-theme="dark">
 <head>
 <meta charset="UTF-8">
@@ -103,6 +103,22 @@
     </div>
     <p class="scroll-hint" aria-hidden="true">листайте</p>
   </section>
+
+  <!-- НОВЫЙ ГОД / ПРОМО-ПОЛОСА
+       Высота до 100 px, вся полоса — одна ссылка на страницу сертификата.
+       Пока страница не готова, ссылка ведёт в контакт: заменить href ниже.
+       Даты показа — data-from / data-until (см. app.js). Отключение — hidden. -->
+  <a id="new-year" class="ny-bar" data-block="new-year" data-from="2026-12-10" data-until="2027-01-20" href="#contact">
+    <span class="ny-bar-bg" aria-hidden="true"></span>
+    <span class="ny-bar-text">
+      <span class="ny-bar-kicker">Новый год · 6 сертификатов</span>
+      <span class="ny-bar-title">Сайт за полцены <em>в подарок</em></span>
+    </span>
+    <span class="ny-bar-aside">
+      <span class="ny-bar-meta">до 20 января</span>
+      <span class="ny-bar-cta">Выбрать <span class="ny-bar-cta-long">сертификат</span> <span class="arr">→</span></span>
+    </span>
+  </a>
 
   <!-- MARQUEE -->
   <div class="marquee" aria-hidden="true">

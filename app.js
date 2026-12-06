@@ -42,6 +42,17 @@
     if (!target || target.hidden) el.remove();
   });
 
+  /* ---------- сезонные блоки ----------
+     data-from / data-until в формате YYYY-MM-DD: блок скрывается вне периода.
+     Атрибут hidden остаётся ручным выключателем и работает независимо. */
+  var now = new Date();
+  document.querySelectorAll("[data-from], [data-until]").forEach(function (el) {
+    var from = el.getAttribute("data-from");
+    var until = el.getAttribute("data-until");
+    if (from && now < new Date(from + "T00:00:00")) el.hidden = true;
+    if (until && now > new Date(until + "T23:59:59")) el.hidden = true;
+  });
+
   /* ---------- прелоадер ---------- */
   function finishLoading() {
     var loader = document.getElementById("loader");

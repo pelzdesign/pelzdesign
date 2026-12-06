@@ -1,4 +1,4 @@
-/* ============ Пельц.design — дизайн-система ============ */
+﻿/* ============ Пельц.design — дизайн-система ============ */
 :root{
   --ease:cubic-bezier(.22,1,.36,1);
   --pad:clamp(20px,6vw,96px);
@@ -496,6 +496,50 @@ footer a:hover{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 @media(prefers-reduced-motion:reduce){.grain,.scroll-hint::after{animation:none}}
 
+/* ---------- новый год: промо-полоса ---------- */
+.ny-bar{
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:clamp(16px,3vw,40px);
+  height:100px;padding:0 var(--pad);
+  border-block:1px solid var(--line);background:var(--bg-2);
+  text-decoration:none;overflow:hidden;isolation:isolate;
+  transition:background .35s var(--ease);
+}
+.ny-bar:hover,.ny-bar:focus-visible{background:var(--card)}
+.ny-bar[hidden]{display:none}
+/* Слой под вашу новогоднюю графику: style="--ny-bg:url(...)" на .ny-bar */
+.ny-bar-bg{
+  position:absolute;inset:0;z-index:-1;
+  background:var(--ny-bg,none) center/cover no-repeat;
+  pointer-events:none;
+}
+.ny-bar-text{display:flex;flex-direction:column;gap:7px;min-width:0}
+.ny-bar-kicker{font-size:.64rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.ny-bar-title{
+  font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:-.015em;
+  font-size:clamp(1rem,1.9vw,1.5rem);line-height:1.05;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.ny-bar-title em{font-style:normal;color:var(--accent)}
+.ny-bar-aside{display:flex;align-items:center;gap:clamp(14px,2vw,28px)}
+.ny-bar-meta{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);white-space:nowrap}
+.ny-bar-cta{
+  display:inline-flex;align-items:center;gap:10px;white-space:nowrap;
+  padding:12px 22px;border-radius:999px;background:var(--accent);color:var(--accent-ink);
+  font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  transition:filter .3s;
+}
+.ny-bar .arr{transition:transform .3s var(--ease)}
+.ny-bar:hover .ny-bar-cta{filter:brightness(1.08)}
+.ny-bar:hover .arr{transform:translateX(4px)}
+@media(max-width:820px){
+  .ny-bar{height:auto;min-height:88px;padding-block:14px}
+  .ny-bar-kicker{display:none}
+  .ny-bar-title{font-size:clamp(.95rem,4.2vw,1.15rem);white-space:normal}
+  .ny-bar-meta{display:none}
+  .ny-bar-cta{padding:10px 14px;font-size:.66rem;gap:7px}
+  .ny-bar-cta-long{display:none}
+}
 /* ---------- works.html — отдельная страница блока «Работы» ---------- */
 .page-top{padding-top:clamp(120px,16vh,170px)}
 .works-draft{
