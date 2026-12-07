@@ -13,9 +13,8 @@
   padding: clamp(52px, 7vw, 92px) var(--pad) clamp(30px, 4vw, 52px);
   color: var(--ny-ivory);
   background:
-    radial-gradient(90% 80% at 78% 8%, rgba(111, 62, 86, .55), transparent 62%),
-    radial-gradient(70% 70% at 18% 100%, rgba(74, 38, 57, .55), transparent 66%),
-    linear-gradient(135deg, #3a1f30 0%, #2b1624 52%, #1d0d18 100%);
+    linear-gradient(135deg, rgba(58, 31, 48, .72) 0%, rgba(43, 22, 36, .78) 52%, rgba(29, 13, 24, .88) 100%),
+    url("images/velvet-bg.jpg") center / cover no-repeat;
   border-block: 1px solid rgba(201, 169, 106, .18);
 }
 
@@ -169,7 +168,7 @@
   right: -3%;
   top: 0;
   z-index: 2;
-  width: min(56vw, 760px);
+  width: min(40vw, 570px);
   max-width: none;
   height: auto;
   filter: drop-shadow(0 34px 54px rgba(0,0,0,.35));
@@ -189,8 +188,8 @@
   padding: clamp(12px, 1.2vw, 18px);
   overflow: hidden;
   background:
-    linear-gradient(145deg, rgba(255,255,255,.55), transparent 45%),
-    var(--ny-ivory);
+    linear-gradient(145deg, rgba(255,255,255,.45), transparent 45%),
+    url("images/paper-ivory.jpg") center / cover;
   color: var(--ny-ink);
   box-shadow: 0 24px 46px rgba(0,0,0,.32);
   transform: rotate(7deg);
@@ -282,8 +281,8 @@
     margin-top: -10px;
   }
   .ny-promo-person {
-    width: min(94%, 560px);
-    right: -6%;
+    width: min(82%, 500px);
+    right: -4%;
     top: 0;
   }
   .ny-peek {
@@ -303,7 +302,7 @@
   .ny-promo-meta { margin-top: 18px; line-height: 1.7; }
   .ny-promo-actions { margin-top: 20px; }
   .ny-promo-visual { min-height: 430px; margin-top: 2px; }
-  .ny-promo-person { width: 108%; right: -16%; }
+  .ny-promo-person { width: 92%; right: -8%; }
   .ny-peek { width: 118px; right: -4px; top: 12%; }
   .ny-spark-a { right: 4%; top: 12%; }
 }
