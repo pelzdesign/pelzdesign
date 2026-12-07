@@ -1,0 +1,292 @@
+/* Preview-only New Year promo block. Scoped so it does not affect the main site. */
+
+.promo-preview .ny-promo {
+  --ny-plum: #351c2d;
+  --ny-plum-deep: #21101b;
+  --ny-gold: #c9a96a;
+  --ny-ivory: #f4eee2;
+  --ny-ink: #1f1b1a;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(52px, 7vw, 92px) var(--pad);
+  color: var(--ny-ivory);
+  background:
+    radial-gradient(90% 80% at 78% 8%, rgba(111, 62, 86, .55), transparent 62%),
+    radial-gradient(70% 70% at 18% 100%, rgba(74, 38, 57, .55), transparent 66%),
+    linear-gradient(135deg, #3a1f30 0%, #2b1624 52%, #1d0d18 100%);
+  border-block: 1px solid rgba(201, 169, 106, .18);
+}
+
+.ny-promo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .20;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.18) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,.12) 0 1px, transparent 1.6px);
+  background-size: 7px 7px, 11px 11px;
+}
+
+.ny-promo-glow {
+  position: absolute;
+  z-index: -1;
+  width: 54vw;
+  max-width: 720px;
+  aspect-ratio: 1;
+  right: -18%;
+  top: -35%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,169,106,.20), transparent 68%);
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+.ny-promo-inner {
+  width: min(1260px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+  min-height: clamp(440px, 54vw, 610px);
+}
+
+.ny-promo-copy { position: relative; z-index: 2; }
+
+.ny-promo-kicker {
+  margin: 0 0 18px;
+  color: var(--ny-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+.ny-promo h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.3rem, 6.6vw, 6.5rem);
+  font-weight: 400;
+  line-height: .86;
+  letter-spacing: -.055em;
+}
+
+.ny-promo h2 em {
+  color: var(--ny-gold);
+  font-style: normal;
+}
+
+.ny-promo-gift {
+  margin: 22px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.7vw, 1.6rem);
+  font-weight: 300;
+  letter-spacing: .01em;
+  color: var(--ny-ivory);
+}
+
+.ny-promo-gift::before {
+  content: "";
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  margin: 0 12px 5px 0;
+  background: var(--ny-gold);
+  opacity: .8;
+}
+
+.ny-promo-lead {
+  max-width: 42ch;
+  margin: 18px 0 0;
+  color: rgba(244,238,226,.70);
+  font-size: clamp(.98rem, 1.15vw, 1.1rem);
+  line-height: 1.6;
+}
+
+.ny-promo-meta {
+  margin: 26px 0 0;
+  color: rgba(244,238,226,.52);
+  font-size: 10px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.ny-promo-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.ny-promo .btn-primary {
+  background: var(--ny-gold);
+  color: var(--ny-ink);
+  border-color: var(--ny-gold);
+}
+
+.ny-promo .btn-primary:hover { filter: brightness(1.08); }
+
+.ny-promo-price {
+  color: rgba(244,238,226,.58);
+  font-size: 12px;
+  letter-spacing: .06em;
+}
+
+.ny-promo-visual {
+  position: relative;
+  z-index: 1;
+  min-height: clamp(390px, 46vw, 570px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.ny-promo-person {
+  position: absolute;
+  right: clamp(-24px, -1vw, 0px);
+  bottom: clamp(-28px, -2vw, -8px);
+  z-index: 1;
+  width: min(82%, 520px);
+  height: auto;
+  filter: drop-shadow(0 30px 60px rgba(0,0,0,.40));
+  user-select: none;
+  pointer-events: none;
+}
+
+.ny-paper {
+  position: relative;
+  z-index: 2;
+  width: min(62%, 290px);
+  aspect-ratio: 148 / 210;
+  margin: 0 0 clamp(14px, 3vw, 34px) clamp(0px, 2vw, 24px);
+  padding: clamp(16px, 1.6vw, 24px);
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.55), transparent 45%),
+    var(--ny-ivory);
+  color: var(--ny-ink);
+  box-shadow: 0 24px 50px rgba(0,0,0,.35);
+  transform: rotate(-4deg);
+  align-self: center;
+}
+
+.ny-paper::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(124, 84, 42, .22);
+  pointer-events: none;
+}
+
+.ny-paper-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 7px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  opacity: .65;
+}
+
+.ny-paper-top i { font-style: normal; color: #9b7b45; }
+
+.ny-paper-year {
+  display: block;
+  margin-top: 22px;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 3.4vw, 48px);
+  font-weight: 400;
+  line-height: .9;
+  letter-spacing: -.05em;
+}
+
+.ny-paper-kicker {
+  display: block;
+  margin-top: 12px;
+  color: #9b7b45;
+  font-size: 7px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.ny-paper-title {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(17px, 1.8vw, 23px);
+  font-weight: 400;
+  line-height: .98;
+  letter-spacing: -.03em;
+}
+
+.ny-paper-for {
+  display: block;
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-size: clamp(13px, 1.2vw, 16px);
+  font-weight: 300;
+}
+
+.ny-load {
+  position: absolute;
+  left: clamp(16px, 1.6vw, 24px);
+  right: clamp(16px, 1.6vw, 24px);
+  bottom: clamp(18px, 1.8vw, 26px);
+  height: 2px;
+  background: rgba(31,27,26,.14);
+  overflow: hidden;
+}
+
+.ny-load i {
+  display: block;
+  width: 64%;
+  height: 100%;
+  background: var(--ny-gold);
+}
+
+.ny-spark {
+  position: absolute;
+  z-index: 3;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ny-gold);
+  box-shadow: 0 0 0 5px rgba(201,169,106,.08);
+}
+
+.ny-spark-a { right: 8%; top: 18%; }
+.ny-spark-b { left: 8%; bottom: 20%; width: 3px; height: 3px; opacity: .7; }
+
+@media (max-width: 900px) {
+  .ny-promo-inner {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 26px;
+  }
+  .ny-promo-copy { max-width: 620px; }
+  .ny-promo h2 { font-size: clamp(3rem, 10vw, 4.6rem); }
+  .ny-promo-visual {
+    min-height: 430px;
+    justify-content: center;
+  }
+  .ny-promo-person { width: min(78%, 420px); right: 2%; }
+  .ny-paper { width: min(54%, 250px); margin-left: 0; }
+}
+
+@media (max-width: 600px) {
+  .ny-promo { padding: 42px 20px 46px; }
+  .ny-promo-kicker { margin-bottom: 12px; }
+  .ny-promo-gift { margin-top: 16px; }
+  .ny-promo-lead { margin-top: 14px; }
+  .ny-promo-meta { margin-top: 18px; line-height: 1.7; }
+  .ny-promo-actions { margin-top: 20px; }
+  .ny-promo-visual { min-height: 380px; }
+  .ny-promo-person { width: 86%; right: -6%; }
+  .ny-paper { width: 58%; margin-bottom: 10px; }
+  .ny-spark-a { right: 4%; top: 12%; }
+}
