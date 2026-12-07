@@ -104,22 +104,23 @@
     <p class="scroll-hint" aria-hidden="true">листайте</p>
   </section>
 
-  <!-- НОВЫЙ ГОД / ПРОМО-ПОЛОСА
-       Высота до 100 px, вся полоса — одна ссылка на страницу сертификата.
-       Пока страница не готова, ссылка ведёт в контакт: заменить href ниже.
-       Даты показа — data-from / data-until (см. app.js). Отключение — hidden. -->
+  <!-- НОВЫЙ ГОД / ПРОМО-БЛОК
+       Десктоп: 800 px, контент слева, правая часть свободна под вашу графику.
+       Мобильный: компактная полоса (88 px).
+       Вся область — одна ссылка на страницу сертификата; href заменить, когда
+       страница будет готова. Даты показа — data-from / data-until (см. app.js). -->
   <a id="new-year" class="ny-bar" data-block="new-year" data-from="2026-12-10" data-until="2027-01-20" href="#contact">
     <span class="ny-bar-bg" aria-hidden="true"></span>
-    <span class="ny-bar-text">
-      <span class="ny-bar-kicker">Новый год · 6 сертификатов</span>
+    <span class="ny-bar-content">
+      <span class="ny-bar-kicker">Новый год · 6 сертификатов · до 20 января</span>
       <span class="ny-bar-title">Сайт за полцены <em>в подарок</em></span>
-    </span>
-    <span class="ny-bar-aside">
-      <span class="ny-bar-meta">до 20 января</span>
-      <span class="ny-bar-cta">Выбрать <span class="ny-bar-cta-long">сертификат</span> <span class="arr">→</span></span>
+      <span class="ny-bar-lead">Сертификат на дизайн и сборку сайта: покупатель платит половину, получатель выбирает пакет и стартует в январе.</span>
+      <span class="ny-bar-actions">
+        <span class="ny-bar-cta">Выбрать <span class="ny-bar-cta-long">сертификат</span> <span class="arr">→</span></span>
+        <span class="ny-bar-prices"><b>25 000 · 50 000 · 75 000 ₽</b><span>лендинг · сайт · каталог + бот</span></span>
+      </span>
     </span>
   </a>
-
   <!-- MARQUEE -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track" id="mqTrack">

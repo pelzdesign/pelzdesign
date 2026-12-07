@@ -496,47 +496,55 @@ footer a:hover{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 @media(prefers-reduced-motion:reduce){.grain,.scroll-hint::after{animation:none}}
 
-/* ---------- новый год: промо-полоса ---------- */
+/* ---------- новый год: промо-блок ---------- */
 .ny-bar{
-  position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
-  gap:clamp(16px,3vw,40px);
-  height:100px;padding:0 var(--pad);
+  position:relative;display:flex;align-items:center;
+  height:800px;padding:0 var(--pad);
   border-block:1px solid var(--line);background:var(--bg-2);
   text-decoration:none;overflow:hidden;isolation:isolate;
   transition:background .35s var(--ease);
 }
 .ny-bar:hover,.ny-bar:focus-visible{background:var(--card)}
 .ny-bar[hidden]{display:none}
-/* Слой под вашу новогоднюю графику: style="--ny-bg:url(...)" на .ny-bar */
+/* Слой под новогоднюю графику: style="--ny-bg:url(...)" на .ny-bar.
+   Правая половина блока свободна — контент занимает не больше 660 px. */
 .ny-bar-bg{
   position:absolute;inset:0;z-index:-1;
   background:var(--ny-bg,none) center/cover no-repeat;
   pointer-events:none;
 }
-.ny-bar-text{display:flex;flex-direction:column;gap:7px;min-width:0}
-.ny-bar-kicker{font-size:.64rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.ny-bar-content{
+  position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;
+  gap:clamp(14px,2vh,22px);max-width:660px;min-width:0;
+}
+.ny-bar-kicker{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
 .ny-bar-title{
-  font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:-.015em;
-  font-size:clamp(1rem,1.9vw,1.5rem);line-height:1.05;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:-.02em;
+  font-size:clamp(2.6rem,4.4vw,4.2rem);line-height:1.02;
 }
 .ny-bar-title em{font-style:normal;color:var(--accent)}
-.ny-bar-aside{display:flex;align-items:center;gap:clamp(14px,2vw,28px)}
-.ny-bar-meta{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);white-space:nowrap}
+.ny-bar-lead{max-width:46ch;color:var(--ink);font-size:clamp(1rem,1.15vw,1.1rem)}
+.ny-bar-actions{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(16px,2.4vw,32px);margin-top:clamp(8px,1.6vh,18px)}
 .ny-bar-cta{
-  display:inline-flex;align-items:center;gap:10px;white-space:nowrap;
-  padding:12px 22px;border-radius:999px;background:var(--accent);color:var(--accent-ink);
-  font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:12px;white-space:nowrap;
+  padding:17px 30px;border-radius:999px;background:var(--accent);color:var(--accent-ink);
+  font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
   transition:filter .3s;
 }
+.ny-bar-prices{display:flex;flex-direction:column;gap:4px;color:var(--ink-dim);font-size:.8rem}
+.ny-bar-prices b{
+  font-family:var(--font-display);font-weight:600;font-size:1rem;letter-spacing:-.01em;color:var(--ink);
+}
+.ny-bar-prices span{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
 .ny-bar .arr{transition:transform .3s var(--ease)}
 .ny-bar:hover .ny-bar-cta{filter:brightness(1.08)}
 .ny-bar:hover .arr{transform:translateX(4px)}
 @media(max-width:820px){
-  .ny-bar{height:auto;min-height:88px;padding-block:14px}
-  .ny-bar-kicker{display:none}
-  .ny-bar-title{font-size:clamp(.95rem,4.2vw,1.15rem);white-space:normal}
-  .ny-bar-meta{display:none}
+  .ny-bar{height:auto;min-height:88px;padding:14px var(--pad)}
+  .ny-bar-content{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;max-width:none}
+  .ny-bar-kicker,.ny-bar-lead,.ny-bar-prices{display:none}
+  .ny-bar-title{font-size:clamp(.95rem,4.2vw,1.15rem);line-height:1.08}
+  .ny-bar-actions{margin:0}
   .ny-bar-cta{padding:10px 14px;font-size:.66rem;gap:7px}
   .ny-bar-cta-long{display:none}
 }
