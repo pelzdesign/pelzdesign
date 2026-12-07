@@ -498,15 +498,34 @@ footer a:hover{color:var(--accent)}
 
 /* ---------- новый год: промо-блок ---------- */
 .ny-bar{
+  --ny-paper:#f2ece1;
+  --ny-metal:#cfbf9b;
+  --ny-line:rgba(242,236,225,.18);
   position:relative;display:flex;align-items:center;
   height:800px;padding:0 var(--pad);
-  border-block:1px solid var(--line);background:var(--bg-2);
-  text-decoration:none;overflow:hidden;isolation:isolate;
+  color:var(--ny-paper);text-decoration:none;
+  background:
+    radial-gradient(90% 80% at 78% 16%, rgba(124,116,255,.13), transparent 60%),
+    radial-gradient(80% 70% at 10% 94%, rgba(207,191,155,.10), transparent 62%),
+    #12110f;
+  overflow:hidden;isolation:isolate;
   transition:background .35s var(--ease);
 }
-.ny-bar:hover,.ny-bar:focus-visible{background:var(--card)}
+html[data-theme="dark"] .ny-bar{
+  background:
+    radial-gradient(90% 80% at 78% 16%, rgba(124,116,255,.17), transparent 60%),
+    radial-gradient(80% 70% at 10% 94%, rgba(207,191,155,.08), transparent 62%),
+    #171512;
+}
+/* тонкая рамка — «деловая» часть праздничного оформления */
+.ny-bar::after{
+  content:"";position:absolute;inset:24px;z-index:2;
+  border:1px solid var(--ny-line);pointer-events:none;
+  transition:border-color .35s var(--ease);
+}
+.ny-bar:hover,.ny-bar:focus-visible{--ny-line:rgba(242,236,225,.34)}
 .ny-bar[hidden]{display:none}
-/* Слой под новогоднюю графику: style="--ny-bg:url(...)" на .ny-bar.
+/* Слой под вашу графику: style="--ny-bg:url(...)" на .ny-bar.
    Правая половина блока свободна — контент занимает не больше 660 px. */
 .ny-bar-bg{
   position:absolute;inset:0;z-index:-1;
@@ -517,30 +536,43 @@ footer a:hover{color:var(--accent)}
   position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;
   gap:clamp(14px,2vh,22px);max-width:660px;min-width:0;
 }
-.ny-bar-kicker{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.ny-bar-kicker{
+  display:flex;align-items:center;gap:12px;
+  font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ny-metal);
+}
+.ny-bar-kicker::before{content:"✦";font-size:.9em;color:var(--ny-metal)}
 .ny-bar-title{
   font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:-.02em;
-  font-size:clamp(2.6rem,4.4vw,4.2rem);line-height:1.02;
+  font-size:clamp(2.6rem,4.4vw,4.2rem);line-height:1.02;color:var(--ny-paper);
 }
-.ny-bar-title em{font-style:normal;color:var(--accent)}
-.ny-bar-lead{max-width:46ch;color:var(--ink);font-size:clamp(1rem,1.15vw,1.1rem)}
+.ny-bar-title em{font-style:normal;color:#a79fff}
+.ny-bar-lead{max-width:46ch;color:rgba(242,236,225,.74);font-size:clamp(1rem,1.15vw,1.1rem)}
 .ny-bar-actions{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(16px,2.4vw,32px);margin-top:clamp(8px,1.6vh,18px)}
 .ny-bar-cta{
   display:inline-flex;align-items:center;gap:12px;white-space:nowrap;
-  padding:17px 30px;border-radius:999px;background:var(--accent);color:var(--accent-ink);
+  padding:17px 30px;border-radius:999px;background:#7c74ff;color:#0d0d0b;
   font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
   transition:filter .3s;
 }
-.ny-bar-prices{display:flex;flex-direction:column;gap:4px;color:var(--ink-dim);font-size:.8rem}
+.ny-bar-prices{display:flex;flex-direction:column;gap:4px;color:rgba(242,236,225,.55);font-size:.8rem}
 .ny-bar-prices b{
-  font-family:var(--font-display);font-weight:600;font-size:1rem;letter-spacing:-.01em;color:var(--ink);
+  font-family:var(--font-display);font-weight:600;font-size:1rem;letter-spacing:-.01em;color:var(--ny-paper);
 }
-.ny-bar-prices span{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+.ny-bar-prices span{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ny-metal)}
 .ny-bar .arr{transition:transform .3s var(--ease)}
 .ny-bar:hover .ny-bar-cta{filter:brightness(1.08)}
 .ny-bar:hover .arr{transform:translateX(4px)}
+/* портрет в правой части: на узких экранах скрывается, чтобы не мешать тексту */
+.ny-bar-photo{
+  position:absolute;right:calc(var(--pad) + 8px);bottom:0;z-index:0;
+  height:min(84%,680px);width:auto;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);
+}
+@media(max-width:1199px){.ny-bar-photo{display:none}}
 @media(max-width:820px){
   .ny-bar{height:auto;min-height:88px;padding:14px var(--pad)}
+  .ny-bar::after{inset:9px}
   .ny-bar-content{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;max-width:none}
   .ny-bar-kicker,.ny-bar-lead,.ny-bar-prices{display:none}
   .ny-bar-title{font-size:clamp(.95rem,4.2vw,1.15rem);line-height:1.08}
