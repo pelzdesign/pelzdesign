@@ -74,10 +74,19 @@
 .ny-promo h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(3.3rem, 6.2vw, 6.1rem);
+  font-size: clamp(3rem, 5.4vw, 5.4rem);
   font-weight: 400;
   line-height: .86;
   letter-spacing: -.055em;
+}
+
+.ny-gift { display: block; }
+
+.ny-offer {
+  display: block;
+  margin-top: 10px;
+  font-size: .64em;
+  line-height: .96;
 }
 
 .ny-promo h2 em {
@@ -85,9 +94,38 @@
   font-style: normal;
 }
 
+.ny-price-proof {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin: 22px 0 0;
+  color: rgba(244,238,226,.55);
+}
+
+.ny-price-proof s {
+  font-size: 1rem;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.ny-price-proof strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  font-weight: 400;
+  color: var(--ny-ivory);
+}
+
+.ny-price-proof span {
+  font-size: 9px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--ny-gold);
+}
+
 .ny-promo-lead {
   max-width: 39ch;
-  margin: 26px 0 0;
+  margin: 18px 0 0;
   color: rgba(244,238,226,.74);
   font-size: clamp(1rem, 1.15vw, 1.1rem);
   line-height: 1.6;
@@ -118,12 +156,6 @@
 }
 
 .ny-promo .btn-primary:hover { filter: brightness(1.08); }
-
-.ny-promo-price {
-  color: rgba(244,238,226,.58);
-  font-size: 12px;
-  letter-spacing: .06em;
-}
 
 .ny-promo-visual {
   position: relative;
@@ -264,7 +296,10 @@
 @media (max-width: 600px) {
   .ny-promo { padding: 42px 20px 30px; }
   .ny-promo-kicker { margin-bottom: 12px; }
-  .ny-promo-lead { margin-top: 20px; }
+  .ny-promo h2 { font-size: clamp(2.9rem, 11vw, 4.2rem); }
+  .ny-offer { margin-top: 8px; }
+  .ny-price-proof { margin-top: 16px; gap: 8px 12px; }
+  .ny-promo-lead { margin-top: 16px; }
   .ny-promo-meta { margin-top: 18px; line-height: 1.7; }
   .ny-promo-actions { margin-top: 20px; }
   .ny-promo-visual { min-height: 430px; margin-top: 2px; }
