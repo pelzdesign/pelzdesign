@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="promo-modal.css">
 <script>
 /* Тема выставляется до отрисовки, чтобы не было вспышки светлой/тёмной. */
 (function(){
@@ -109,16 +110,16 @@
        Мобильный: компактная полоса (88 px).
        Вся область — одна ссылка на страницу сертификата; href заменить, когда
        страница будет готова. Даты показа — data-from / data-until (см. app.js). -->
-  <a id="new-year" class="ny-bar" data-block="new-year" data-from="2026-12-10" data-until="2027-01-20" href="#contact">
+  <a id="new-year" class="ny-bar" data-block="new-year" data-from="2026-12-08" data-until="2027-01-20" href="https://vk.me/pelz_design" data-open-messengers aria-label="Сайт за полцены для себя — обсудить в мессенджере">
     <span class="ny-bar-bg" aria-hidden="true"></span>
-    <img class="ny-bar-photo" src="images/ny-santa.webp" alt="" width="1000" height="1474" aria-hidden="true" decoding="async">
+    <img class="ny-bar-photo" src="images/ny-santa.webp" alt="" width="1306" height="1818" aria-hidden="true" decoding="async">
     <span class="ny-bar-content">
-      <span class="ny-bar-kicker">Новый год · 10 сертификатов · до 20 января</span>
-      <span class="ny-bar-title">Сайт за полцены <em>в подарок</em></span>
-      <span class="ny-bar-lead">Сертификат на дизайн и сборку сайта: покупатель выбирает пакет и платит половину, получатель получает то, что ему подарили.</span>
+      <span class="ny-bar-kicker">Новогодняя акция · до 20 января</span>
+      <span class="ny-bar-title">Сайт за полцены <em>для себя</em></span>
+      <span class="ny-bar-lead">Дизайн и сборка сайта. 100% предоплата. Напишите — обсудим задачу, срок и старт.</span>
       <span class="ny-bar-actions">
-        <span class="ny-bar-cta">Выбрать <span class="ny-bar-cta-long">сертификат</span> <span class="arr">→</span></span>
-        <span class="ny-bar-prices"><b>25 000 · 50 000 · 75 000 ₽</b><span>лендинг · сайт · каталог + бот</span></span>
+        <span class="ny-bar-cta">Обсудить <span class="ny-bar-cta-long">в мессенджере</span> <span class="arr">→</span></span>
+        <span class="ny-bar-prices"><b>15 000 · 25 000 · 50 000 · 75 000 ₽</b><span>визитка · лендинг · сайт · каталог</span></span>
       </span>
     </span>
   </a>
@@ -318,7 +319,29 @@
   <a href="#top">Наверх ↑</a>
 </footer>
 
+<div class="pm-modal" id="messenger-modal" hidden>
+  <div class="pm-box" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <button class="pm-close" type="button" aria-label="Закрыть">×</button>
+    <p class="pm-kicker">Сайт за полцены · для себя</p>
+    <h2 id="pm-title">Где удобнее обсудить?</h2>
+    <p class="pm-lead">Выберите мессенджер. Напишите пару слов о проекте — отвечу в течение 24 часов.</p>
+    <div class="pm-links">
+      <a class="pm-link" href="https://vk.me/pelz_design" target="_blank" rel="noopener noreferrer">
+        <span><b>VK</b><small>Написать в VK</small></span><span class="pm-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="pm-link" href="https://t.me/pelzdesign" target="_blank" rel="noopener noreferrer">
+        <span><b>Telegram</b><small>Написать в Telegram</small></span><span class="pm-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="pm-link" href="https://max.ru/u/f9LHodD0cOKmfYI4yT4vi7ELBs2XQYMlXuJKx9NJqcZfcBgj2SWDKPR8jWk" target="_blank" rel="noopener noreferrer">
+        <span><b>MAX</b><small>Написать в MAX</small></span><span class="pm-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <p class="pm-note">100% предоплата. Перед стартом — бриф и смета. Пакеты: визитка, лендинг, сайт, каталог + бот.</p>
+  </div>
+</div>
+
 <script src="app.js" defer></script>
+<script src="promo-modal.js" defer></script>
 <script src="demo.js" defer></script>
 <script src="typography.js" defer></script>
 </body>

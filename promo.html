@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="promo.css">
+<link rel="stylesheet" href="promo-modal.css">
 <script>
 (function(){
   var t = null;
@@ -91,9 +92,9 @@
     <span class="ny-promo-glow" aria-hidden="true"></span>
     <div class="ny-promo-inner">
       <div class="ny-promo-copy">
-        <p class="ny-promo-kicker">Подарочный сертификат · 2027</p>
+        <p class="ny-promo-kicker">Новогодняя акция · 2027</p>
         <h2 id="ny-title">
-          <span class="ny-gift">Подари</span>
+          <span class="ny-gift">Для себя</span>
           <span class="ny-offer"><em>сайт<br>за полцены</em></span>
         </h2>
         <p class="ny-price-proof">
@@ -101,10 +102,10 @@
           <strong>25 000 ₽</strong>
           <span>лендинг</span>
         </p>
-        <p class="ny-promo-lead">Сертификат на дизайн и сборку: покупатель выбирает пакет, а получатель получает то, что ему подарили. Без обязательных доплат.</p>
-        <p class="ny-promo-meta">10 сертификатов · до 20 января</p>
+        <p class="ny-promo-lead">Дизайн и сборка сайта. 100% предоплата. Напишите — обсудим задачу, срок и старт.</p>
+        <p class="ny-promo-meta">до 20 января · старт по очереди</p>
         <div class="ny-promo-actions">
-          <a class="btn btn-primary" href="https://ny-site-certificates-preview.pages.dev/ny-site/" target="_blank" rel="noopener">Подарить сайт <span class="arr">→</span></a>
+          <a class="btn btn-primary" href="https://vk.me/pelz_design" data-open-messengers>Обсудить в мессенджере <span class="arr">→</span></a>
         </div>
       </div>
 
@@ -113,7 +114,7 @@
         <div class="ny-peek" aria-hidden="true">
           <span class="ny-peek-top">ПельцДизайн · 2027</span>
           <strong>Сайт<br>за полцены</strong>
-          <span class="ny-peek-note">подарочный сертификат</span>
+          <span class="ny-peek-note">акция для себя</span>
           <span class="ny-load"><i></i></span>
         </div>
         <span class="ny-spark ny-spark-a" aria-hidden="true"></span>
@@ -140,6 +141,22 @@
   </div>
 </main>
 
+<div class="pm-modal" id="messenger-modal" hidden>
+  <div class="pm-box" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <button class="pm-close" type="button" aria-label="Закрыть">×</button>
+    <p class="pm-kicker">Сайт за полцены · для себя</p>
+    <h2 id="pm-title">Где удобнее обсудить?</h2>
+    <p class="pm-lead">Выберите мессенджер. Напишите пару слов о проекте — отвечу в течение 24 часов.</p>
+    <div class="pm-links">
+      <a class="pm-link" href="https://vk.me/pelz_design" target="_blank" rel="noopener noreferrer"><span><b>VK</b><small>Написать в VK</small></span><span class="pm-arrow" aria-hidden="true">↗</span></a>
+      <a class="pm-link" href="https://t.me/pelzdesign" target="_blank" rel="noopener noreferrer"><span><b>Telegram</b><small>Написать в Telegram</small></span><span class="pm-arrow" aria-hidden="true">↗</span></a>
+      <a class="pm-link" href="https://max.ru/u/f9LHodD0cOKmfYI4yT4vi7ELBs2XQYMlXuJKx9NJqcZfcBgj2SWDKPR8jWk" target="_blank" rel="noopener noreferrer"><span><b>MAX</b><small>Написать в MAX</small></span><span class="pm-arrow" aria-hidden="true">↗</span></a>
+    </div>
+    <p class="pm-note">100% предоплата. Перед стартом — бриф и смета. Пакеты: визитка, лендинг, сайт, каталог + бот.</p>
+  </div>
+</div>
+
 <script src="app.js"></script>
+<script src="promo-modal.js"></script>
 </body>
 </html>
