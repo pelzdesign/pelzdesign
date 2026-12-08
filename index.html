@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261208-ref3">
+<link rel="stylesheet" href="promo-exact.css?v=20261209">
 <link rel="stylesheet" href="promo-modal.css">
 <script>
 /* Тема выставляется до отрисовки, чтобы не было вспышки светлой/тёмной. */
@@ -110,19 +111,29 @@
        Мобильный: компактная полоса (88 px).
        Вся область — одна ссылка на страницу сертификата; href заменить, когда
        страница будет готова. Даты показа — data-from / data-until (см. app.js). -->
-  <a id="new-year" class="ny-bar" data-block="new-year" data-from="2026-12-08" data-until="2027-01-20" href="https://vk.me/pelz_design" data-open-messengers aria-label="Сайт за полцены для себя — обсудить в мессенджере">
-    <span class="ny-bar-bg" aria-hidden="true"></span>
-    <img class="ny-bar-tree" src="images/web/tree-plum-1400.webp" alt="" aria-hidden="true" decoding="async">
-    <img class="ny-bar-photo" src="images/web/ny-santa-promo-1600.webp" alt="" width="1149" height="1600" aria-hidden="true" decoding="async">
-    <span class="ny-bar-content">
-      <span class="ny-bar-kicker"><span>Лимитированное предложение</span><i aria-hidden="true">|</i><span>до 20 января 2027</span></span>
-      <span class="ny-bar-eyebrow">Новогодняя акция</span>
-      <span class="ny-bar-title"><span class="ny-bar-sait">Сайт</span><span class="ny-bar-price">за «полцены»</span></span>
-      <span class="ny-bar-actions">
-        <span class="ny-bar-cta">Обсудить условия <span class="arr">→</span></span>
-      </span>
-    </span>
-  </a>
+  <a id="new-year" class="fb" data-block="new-year" data-from="2026-12-08" data-until="2027-01-20" href="https://vk.me/pelz_design" data-open-messengers aria-label="Сайт за полцены — обсудить условия">
+  <div class="fb-stage fb-desktop">
+    <img class="fb-bg" src="images/web/velvet-bg-2200.webp" alt="">
+    <img class="fb-layer fb-tree" src="images/figma/desktop-tree.webp" alt="">
+    <img class="fb-layer fb-photo" src="images/figma/desktop-photo.webp" alt="">
+    <p class="fb-text fb-kicker">Лимитированное предложение&nbsp;&nbsp;|&nbsp;&nbsp;до 20 января 2027</p>
+    <p class="fb-text fb-eyebrow">Новогодняя акция</p>
+    <p class="fb-text fb-site">САЙТ</p>
+    <p class="fb-text fb-price">за «полцены»</p>
+    <span class="fb-cta">ОБСУДИТЬ УСЛОВИЯ <span class="fb-arrow">→</span></span>
+  </div>
+  <div class="fb-stage fb-mobile">
+    <img class="fb-bg" src="images/web/velvet-bg-2200.webp" alt="">
+    <img class="fb-layer fb-tree" src="images/figma/mobile-tree.webp" alt="">
+    <img class="fb-layer fb-photo" src="images/figma/mobile-photo.webp" alt="">
+    <img class="fb-layer fb-gradient" src="images/figma/mobile-gradient.webp" alt="">
+    <p class="fb-text fb-kicker">Лимитированное предложение&nbsp;&nbsp;|&nbsp;&nbsp;до 20 января 2027</p>
+    <p class="fb-text fb-eyebrow">Новогодняя акция</p>
+    <p class="fb-text fb-site">САЙТ</p>
+    <p class="fb-text fb-price">за «полцены»</p>
+    <span class="fb-cta">ОБСУДИТЬ УСЛОВИЯ <span class="fb-arrow">→</span></span>
+  </div>
+</a>
   <!-- MARQUEE -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track" id="mqTrack">
@@ -322,7 +333,7 @@
 <div class="pm-modal" id="messenger-modal" hidden>
   <div class="pm-box" role="dialog" aria-modal="true" aria-labelledby="pm-title">
     <button class="pm-close" type="button" aria-label="Закрыть">×</button>
-    <p class="pm-kicker">Сайт за полцены · для себя</p>
+    <p class="pm-kicker">Сайт за полцены</p>
     <h2 id="pm-title">Где удобнее обсудить?</h2>
     <p class="pm-lead">Выберите мессенджер. Напишите пару слов о проекте — отвечу в течение 24 часов.</p>
     <div class="pm-links">
@@ -336,12 +347,13 @@
         <span><b>MAX</b><small>Написать в MAX</small></span><span class="pm-arrow" aria-hidden="true">↗</span>
       </a>
     </div>
-    <p class="pm-note">100% предоплата. Перед стартом — бриф и смета. Пакеты: визитка, лендинг, сайт, каталог + бот.</p>
+    <p class="pm-note">100% предоплата. Перед стартом — бриф и смета.</p>
   </div>
 </div>
 
 <script src="app.js" defer></script>
 <script src="promo-modal.js" defer></script>
+<script src="promo-parallax.js" defer></script>
 <script src="demo.js" defer></script>
 <script src="typography.js" defer></script>
 </body>
