@@ -11,6 +11,7 @@
   .fb-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transform:scale(1.03);transition:transform .45s ease-out}
   .fb-layer{position:absolute;display:block;pointer-events:none;user-select:none;max-width:none;max-height:none}
   .fb-text{position:absolute;margin:0;white-space:nowrap;z-index:4}
+.fb .reveal{transition-delay:var(--reveal-delay,0s)}
   .fb-kicker{color:#f5bd6b;font-weight:400;letter-spacing:0}
   .fb-eyebrow{color:#fff;font-weight:400;text-transform:uppercase}
   .fb-site{font-family:Unbounded,system-ui,sans-serif;font-weight:700;text-transform:uppercase;color:transparent;background:url("images/web/gold-texture-800.webp") center/cover;-webkit-background-clip:text;background-clip:text;letter-spacing:0}
@@ -20,11 +21,11 @@
 
   /* Desktop frame: 3809 × 1532 */
   .fb-desktop{aspect-ratio:3809/1532}
-  .fb-desktop .fb-kicker{left:5.137%;top:9.666%;font-size:1.1027vw;line-height:1.366;width:28%;}
-  .fb-desktop .fb-eyebrow{left:5.137%;top:17.062%;font-size:2.415vw;line-height:1.366;letter-spacing:.7005vw;width:38%;}
-  .fb-desktop .fb-site{left:5.137%;top:31.441%;font-size:10.501vw;line-height:1.24;width:38.36%;z-index:1}
-  .fb-desktop .fb-price{left:5.137%;top:59.266%;font-size:5.566vw;line-height:1.24;width:47%;}
-  .fb-desktop .fb-cta{left:5.137%;top:82.587%;width:16.356%;height:7.158%;border-radius:2.626vw;font-size:1.05vw;}
+  .fb-desktop .fb-kicker{left:var(--pad,5.137%);top:9.666%;font-size:1.1027vw;line-height:1.366;width:28%;}
+  .fb-desktop .fb-eyebrow{left:var(--pad,5.137%);top:17.062%;font-size:2.415vw;line-height:1.366;letter-spacing:.7005vw;width:38%;}
+  .fb-desktop .fb-site{left:var(--pad,5.137%);top:31.441%;font-size:10.501vw;line-height:1.24;width:38.36%;z-index:1}
+  .fb-desktop .fb-price{left:var(--pad,5.137%);top:59.266%;font-size:5.566vw;line-height:1.24;width:47%;}
+  .fb-desktop .fb-cta{left:var(--pad,5.137%);top:82.587%;width:16.356%;height:7.158%;border-radius:2.626vw;font-size:1.05vw;}
   .fb-desktop .fb-tree{left:-28.55%;top:-26.10%;width:54.63%;height:171.41%;z-index:2}
   .fb-desktop .fb-photo{left:51.81%;top:0;width:50.35%;height:231.2%;z-index:3}
   .fb-desktop .fb-kicker,.fb-desktop .fb-eyebrow,.fb-desktop .fb-price{z-index:4}
