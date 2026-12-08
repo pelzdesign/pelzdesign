@@ -660,7 +660,14 @@ html[data-theme="dark"] .ny-bar{
   .ny-bar{
     height:auto;min-height:690px;padding:34px 24px 28px;
     display:block;align-items:initial;
+    background:#2a1222;
+  }
+  .ny-bar::before{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:58%;z-index:3;
     background:url("images/banner-gradient.webp") center/cover no-repeat;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 16%,#000 100%);
+    mask-image:linear-gradient(to bottom,transparent 0%,#000 16%,#000 100%);
+    pointer-events:none;
   }
   .ny-bar-tree{
     display:block;left:-10%;top:15%;bottom:auto;
@@ -672,7 +679,7 @@ html[data-theme="dark"] .ny-bar{
     height:auto;width:78%;z-index:2;
   }
   .ny-bar-content{
-    position:relative;z-index:3;display:flex;max-width:none;
+    position:relative;z-index:4;display:flex;max-width:none;
     gap:7px;padding:0;
   }
   .ny-bar-kicker{display:flex;font-size:.58rem;gap:7px;letter-spacing:.07em}
