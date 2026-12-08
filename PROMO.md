@@ -51,6 +51,6 @@
 - `promo-modal.css`, `promo-modal.js` — окно мессенджеров;
 - `vk-post.md`, `vk-post.html` — текст и макет поста;
 - `images/vk-post-1x1.png` — готовый визуал 1080×1080;
-- `images/ny-santa.webp` — фото;
-- `images/gold-texture.webp` — текстура золота для «САЙТ»;
-- `images/banner-gradient.webp` — мобильный градиент.
+- `images/web/ny-santa-promo-1600.webp` — фото;
+- `images/web/gold-texture-800.webp` — текстура золота для «САЙТ»;
+- `images/web/banner-gradient-1080.webp` — мобильный градиент.

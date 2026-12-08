@@ -1,0 +1,87 @@
+{
+  "ny-santa": {
+    "source": [
+      4418,
+      9075
+    ],
+    "files": {
+      "ny-santa-1200.webp": [
+        552,
+        1200,
+        62024
+      ],
+      "ny-santa-2000.webp": [
+        921,
+        2000,
+        122968
+      ]
+    }
+  },
+  "tree-plum": {
+    "source": [
+      1536,
+      2752
+    ],
+    "files": {
+      "tree-plum-900.webp": [
+        582,
+        900,
+        68050
+      ],
+      "tree-plum-1400.webp": [
+        906,
+        1400,
+        171250
+      ]
+    }
+  },
+  "velvet-bg": {
+    "source": [
+      2752,
+      1536
+    ],
+    "files": {
+      "velvet-bg-1200.webp": [
+        1200,
+        670,
+        95476
+      ],
+      "velvet-bg-2200.webp": [
+        2200,
+        1228,
+        517798
+      ]
+    }
+  },
+  "banner-gradient": {
+    "source": [
+      3739,
+      1461
+    ],
+    "files": {
+      "banner-gradient-1080.webp": [
+        1080,
+        422,
+        38062
+      ],
+      "banner-gradient-2000.webp": [
+        2000,
+        781,
+        251796
+      ]
+    }
+  },
+  "gold-texture": {
+    "source": [
+      1920,
+      1494
+    ],
+    "files": {
+      "gold-texture-1600.webp": [
+        1600,
+        1245,
+        618346
+      ]
+    }
+  }
+}

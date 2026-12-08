@@ -596,7 +596,7 @@ html[data-theme="dark"] .ny-bar{
   padding:clamp(36px,4vw,58px) var(--pad);
   background:
     linear-gradient(90deg,rgba(34,15,28,.84) 0%,rgba(45,21,37,.62) 55%,rgba(45,21,37,.20) 100%),
-    url("images/velvet-bg.jpg") center/cover no-repeat;
+    url("images/web/velvet-bg-2200.webp") center/cover no-repeat;
   align-items:center;
 }
 .ny-bar::after{display:none}
@@ -635,7 +635,7 @@ html[data-theme="dark"] .ny-bar{
 .ny-bar-sait{
   font-family:var(--font-display);font-weight:800;text-transform:uppercase;
   font-size:clamp(6rem,10.5vw,10rem);line-height:.82;letter-spacing:-.055em;
-  background:url("images/gold-texture.webp") center/cover;
+  background:url("images/web/gold-texture-800.webp") center/cover;
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 8px 18px rgba(0,0,0,.25));
 }
@@ -664,7 +664,7 @@ html[data-theme="dark"] .ny-bar{
   }
   .ny-bar::before{
     content:"";position:absolute;left:0;right:0;bottom:0;height:58%;z-index:3;
-    background:url("images/banner-gradient.webp") center/cover no-repeat;
+    background:url("images/web/banner-gradient-1080.webp") center/cover no-repeat;
     -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 16%,#000 100%);
     mask-image:linear-gradient(to bottom,transparent 0%,#000 16%,#000 100%);
     pointer-events:none;

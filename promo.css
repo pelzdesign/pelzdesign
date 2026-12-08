@@ -14,7 +14,7 @@
   color: var(--ny-ivory);
   background:
     linear-gradient(135deg, rgba(58, 31, 48, .72) 0%, rgba(43, 22, 36, .78) 52%, rgba(29, 13, 24, .88) 100%),
-    url("images/velvet-bg.jpg") center / cover no-repeat;
+    url("images/web/velvet-bg-2200.webp") center / cover no-repeat;
   border-block: 1px solid rgba(201, 169, 106, .18);
 }
 
